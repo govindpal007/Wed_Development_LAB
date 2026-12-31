@@ -1,0 +1,732 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DRIVEON | Premium Car Marketplace</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+body{
+    font-family:Arial,sans-serif;
+    background:#f5f5f5;
+    color:#222;
+}
+a{text-decoration:none;color:inherit}
+
+header{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:#111;
+    color:white;
+}
+.topbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:18px 6%;
+    flex-wrap:wrap;
+    gap:15px;
+}
+.logo{
+    font-size:30px;
+    font-weight:bold;
+    color:#d5ad60;
+    letter-spacing:2px;
+}
+.logo span{color:white}
+nav{
+    display:flex;
+    gap:22px;
+    flex-wrap:wrap;
+}
+nav a{
+    font-size:14px;
+    color:white;
+}
+nav a:hover{color:#d5ad60}
+
+.contact-btn{
+    background:#d5ad60;
+    color:#111;
+    padding:10px 18px;
+    border-radius:4px;
+    font-weight:bold;
+}
+
+.hero{
+    min-height:490px;
+    display:flex;
+    align-items:center;
+    padding:60px 8%;
+    color:white;
+    background:
+    linear-gradient(90deg,rgba(0,0,0,.9),rgba(0,0,0,.25)),
+    url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1600&q=85")
+    center/cover;
+}
+.hero-content{max-width:550px}
+.hero-tag{
+    color:#d5ad60;
+    letter-spacing:3px;
+    font-size:13px;
+}
+.hero h1{
+    font-size:52px;
+    margin:18px 0;
+}
+.hero p{
+    color:#ddd;
+    line-height:1.7;
+    margin-bottom:25px;
+}
+.gold-btn{
+    display:inline-block;
+    background:#d5ad60;
+    color:#111;
+    padding:13px 25px;
+    border-radius:3px;
+    font-weight:bold;
+}
+.gold-btn:hover{background:#fff}
+
+.stats{
+    background:#171717;
+    color:white;
+    display:flex;
+    justify-content:space-around;
+    flex-wrap:wrap;
+    padding:25px;
+    text-align:center;
+    gap:20px;
+}
+.stats h2{color:#d5ad60;font-size:28px}
+.stats p{font-size:13px;color:#bbb}
+
+main{
+    max-width:1200px;
+    margin:auto;
+    padding:40px 20px;
+}
+.section{margin-bottom:55px}
+.section-title{
+    font-size:28px;
+    border-left:5px solid #d5ad60;
+    padding-left:12px;
+    margin-bottom:25px;
+}
+.category-row,.car-row{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:20px;
+}
+.category{
+    background:white;
+    width:220px;
+    padding:25px;
+    text-align:center;
+    border-radius:8px;
+    box-shadow:0 3px 10px #0001;
+}
+.category .emoji{font-size:50px;margin-bottom:10px}
+.category h3{margin-bottom:8px}
+.category a{color:#a47a30;font-weight:bold}
+
+.search-panel{
+    background:white;
+    padding:20px;
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+    border-radius:8px;
+    margin-bottom:25px;
+}
+.search-panel input,.search-panel select{
+    flex:1;
+    min-width:180px;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:4px;
+    font-size:14px;
+}
+.search-panel button{
+    background:#171717;
+    color:white;
+    padding:12px 25px;
+    border:0;
+    cursor:pointer;
+}
+
+.car-card{
+    background:white;
+    width:350px;
+    max-width:100%;
+    border-radius:8px;
+    overflow:hidden;
+    border:1px solid #ddd;
+    transition:.3s;
+}
+.car-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 8px 20px #0002;
+}
+.car-card img{
+    width:100%;
+    height:210px;
+    object-fit:cover;
+}
+.car-info{padding:18px}
+.car-info h3{font-size:20px;margin-bottom:8px}
+.brand{font-size:13px;color:#888;margin-bottom:10px}
+.specs{
+    display:flex;
+    justify-content:space-between;
+    gap:8px;
+    padding:12px 0;
+    border-top:1px solid #eee;
+    border-bottom:1px solid #eee;
+    font-size:12px;
+    color:#666;
+}
+.price{
+    font-size:23px;
+    font-weight:bold;
+    margin:15px 0;
+    color:#a47a30;
+}
+.car-btn{
+    display:block;
+    background:#171717;
+    color:white;
+    text-align:center;
+    padding:11px;
+    border-radius:4px;
+    font-weight:bold;
+}
+.car-btn:hover{background:#d5ad60;color:#111}
+
+.offer{
+    background:#171717;
+    color:white;
+    border-radius:8px;
+    padding:35px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:20px;
+}
+.offer h2{font-size:30px;color:#d5ad60}
+.offer p{margin-top:12px;color:#ccc;line-height:1.6}
+
+.table-box{
+    background:white;
+    padding:20px;
+    overflow-x:auto;
+    border-radius:8px;
+}
+table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:600px;
+}
+th,td{
+    padding:14px;
+    border:1px solid #ddd;
+    text-align:left;
+}
+th{background:#171717;color:#d5ad60}
+tr:nth-child(even){background:#f7f7f7}
+
+.two-col{
+    display:flex;
+    flex-wrap:wrap;
+    gap:25px;
+}
+.panel{
+    background:white;
+    padding:25px;
+    border-radius:8px;
+    flex:1;
+    min-width:280px;
+}
+.panel h3{margin-bottom:15px}
+.field{margin-bottom:15px}
+.field label{
+    display:block;
+    font-weight:bold;
+    font-size:13px;
+    margin-bottom:6px;
+}
+.field input,.field select,.field textarea{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:4px;
+    font:inherit;
+}
+.submit-btn{
+    width:100%;
+    background:#d5ad60;
+    color:#111;
+    padding:13px;
+    border:0;
+    font-weight:bold;
+    cursor:pointer;
+}
+.faq dt{
+    color:#a47a30;
+    font-weight:bold;
+    margin:15px 0 5px;
+}
+.faq dd{
+    color:#555;
+    font-size:14px;
+    line-height:1.6;
+}
+footer{
+    background:#111;
+    color:white;
+    padding:40px 7%;
+}
+.footer-columns{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:25px;
+}
+.footer-col h3{
+    color:#d5ad60;
+    margin-bottom:15px;
+}
+.footer-col li{
+    list-style:none;
+    margin-bottom:10px;
+    color:#bbb;
+    font-size:14px;
+}
+.copyright{
+    text-align:center;
+    padding:15px;
+    background:#080808;
+    color:#aaa;
+    font-size:13px;
+}
+@media(max-width:768px){
+    .hero h1{font-size:35px}
+    .topbar{justify-content:center}
+    nav{justify-content:center}
+    .offer{padding:25px}
+}
+@media(max-width:500px){
+    .hero h1{font-size:29px}
+    .category{width:100%}
+    .car-card{width:100%}
+}
+</style>
+</head>
+
+<body id="top">
+
+<header>
+<div class="topbar">
+    <a href="#top" class="logo">DRIVE<span>ON.</span></a>
+
+    <nav>
+        <a href="#top">Home</a>
+        <a href="#cars">Buy Cars</a>
+        <a href="#categories">Categories</a>
+        <a href="#offers">Offers</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <a href="#contact" class="contact-btn">Get In Touch</a>
+</div>
+</header>
+
+<section class="hero">
+<div class="hero-content">
+    <span class="hero-tag">WELCOME TO DRIVEON</span>
+    <h1>Find Your Perfect Drive.</h1>
+    <p>
+    Discover premium cars, explore amazing collections
+    and find the perfect vehicle for your lifestyle.
+    Your dream car is just one click away.
+    </p>
+    <a href="#cars" class="gold-btn">Explore Cars →</a>
+</div>
+</section>
+
+<section class="stats">
+    <div><h2>150+</h2><p>Cars Available</p></div>
+    <div><h2>50+</h2><p>Car Brands</p></div>
+    <div><h2>1000+</h2><p>Happy Customers</p></div>
+    <div><h2>24/7</h2><p>Customer Support</p></div>
+</section>
+
+<main>
+
+<section class="section" id="categories">
+<h2 class="section-title">Explore Categories</h2>
+
+<div class="category-row">
+    <div class="category">
+        <div class="emoji">🚙</div>
+        <h3>SUV Cars</h3>
+        <a href="#cars">Explore →</a>
+    </div>
+    <div class="category">
+        <div class="emoji">🚗</div>
+        <h3>Sedan Cars</h3>
+        <a href="#cars">Explore →</a>
+    </div>
+    <div class="category">
+        <div class="emoji">🏎️</div>
+        <h3>Sports Cars</h3>
+        <a href="#cars">Explore →</a>
+    </div>
+    <div class="category">
+        <div class="emoji">⚡</div>
+        <h3>Electric Cars</h3>
+        <a href="#cars">Explore →</a>
+    </div>
+</div>
+</section>
+
+<section class="section" id="cars">
+<h2 class="section-title">Featured Cars</h2>
+
+<div class="search-panel">
+    <input type="text" id="search"
+    placeholder="Search car name or brand...">
+
+    <select id="type">
+        <option value="all">All Categories</option>
+        <option value="SUV">SUV</option>
+        <option value="Sedan">Sedan</option>
+        <option value="Sports">Sports</option>
+        <option value="Electric">Electric</option>
+    </select>
+
+    <button onclick="filterCars()">Search Cars</button>
+</div>
+
+<div class="car-row" id="car-list">
+
+<div class="car-card" data-name="BMW X5" data-type="SUV">
+<img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=700" alt="BMW X5">
+<div class="car-info">
+<h3>BMW X5</h3>
+<p class="brand">BMW | Luxury SUV</p>
+<div class="specs">
+<span>⚙ Automatic</span>
+<span>⛽ Petrol</span>
+<span>🚙 SUV</span>
+</div>
+<p class="price">₹95.00 Lakh</p>
+<a href="#contact" class="car-btn">Enquire Now</a>
+</div>
+</div>
+
+<div class="car-card" data-name="Mercedes C Class" data-type="Sedan">
+<img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=700" alt="Mercedes car">
+<div class="car-info">
+<h3>Mercedes C-Class</h3>
+<p class="brand">Mercedes-Benz | Sedan</p>
+<div class="specs">
+<span>⚙ Automatic</span>
+<span>⛽ Petrol</span>
+<span>🚗 Sedan</span>
+</div>
+<p class="price">₹61.00 Lakh</p>
+<a href="#contact" class="car-btn">Enquire Now</a>
+</div>
+</div>
+
+<div class="car-card" data-name="Porsche 911" data-type="Sports">
+<img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=700" alt="Porsche 911">
+<div class="car-info">
+<h3>Porsche 911</h3>
+<p class="brand">Porsche | Sports Car</p>
+<div class="specs">
+<span>⚙ Automatic</span>
+<span>⛽ Petrol</span>
+<span>🏎 Sports</span>
+</div>
+<p class="price">₹2.00 Crore</p>
+<a href="#contact" class="car-btn">Enquire Now</a>
+</div>
+</div>
+
+<div class="car-card" data-name="Range Rover" data-type="SUV">
+<img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=700" alt="Luxury SUV">
+<div class="car-info">
+<h3>Range Rover</h3>
+<p class="brand">Land Rover | Luxury SUV</p>
+<div class="specs">
+<span>⚙ Automatic</span>
+<span>⛽ Diesel</span>
+<span>🚙 SUV</span>
+</div>
+<p class="price">₹2.40 Crore</p>
+<a href="#contact" class="car-btn">Enquire Now</a>
+</div>
+</div>
+
+<div class="car-card" data-name="Tesla Model 3" data-type="Electric">
+<img src="https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=700" alt="Electric car">
+<div class="car-info">
+<h3>Tesla Model 3</h3>
+<p class="brand">Tesla | Electric Car</p>
+<div class="specs">
+<span>⚡ Electric</span>
+<span>🔋 Battery</span>
+<span>🚗 Sedan</span>
+</div>
+<p class="price">₹45.00 Lakh*</p>
+<a href="#contact" class="car-btn">Enquire Now</a>
+</div>
+</div>
+
+<div class="car-card" data-name="Audi A6" data-type="Sedan">
+<img src="https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=700" alt="Audi car">
+<div class="car-info">
+<h3>Audi A6</h3>
+<p class="brand">Audi | Premium Sedan</p>
+<div class="specs">
+<span>⚙ Automatic</span>
+<span>⛽ Petrol</span>
+<span>🚗 Sedan</span>
+</div>
+<p class="price">₹65.00 Lakh</p>
+<a href="#contact" class="car-btn">Enquire Now</a>
+</div>
+</div>
+
+</div>
+<p id="no-results" style="display:none;text-align:center;padding:25px">
+No matching cars found.
+</p>
+</section>
+
+<section class="section" id="offers">
+<h2 class="section-title">Special Offer</h2>
+
+<div class="offer">
+<div>
+<h2>Drive Your Dream Car!</h2>
+<p>
+Explore our premium collection and discover
+special deals on selected vehicles.
+</p>
+</div>
+<a href="#contact" class="gold-btn">Get Best Deal →</a>
+</div>
+</section>
+
+<section class="section">
+<h2 class="section-title">Car Comparison</h2>
+<div class="table-box">
+<table>
+<caption>Popular Car Specifications</caption>
+<thead>
+<tr>
+<th>Car Model</th>
+<th>Category</th>
+<th>Transmission</th>
+<th>Fuel</th>
+<th>Starting Price*</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BMW X5</td>
+<td>SUV</td>
+<td>Automatic</td>
+<td>Petrol</td>
+<td>₹95 Lakh</td>
+</tr>
+<tr>
+<td>Mercedes C-Class</td>
+<td>Sedan</td>
+<td>Automatic</td>
+<td>Petrol</td>
+<td>₹61 Lakh</td>
+</tr>
+<tr>
+<td>Porsche 911</td>
+<td>Sports</td>
+<td>Automatic</td>
+<td>Petrol</td>
+<td>₹2 Crore</td>
+</tr>
+<tr>
+<td>Audi A6</td>
+<td>Sedan</td>
+<td>Automatic</td>
+<td>Petrol</td>
+<td>₹65 Lakh</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="section" id="contact">
+<h2 class="section-title">Contact & Car Enquiry</h2>
+
+<div class="two-col">
+<div class="panel">
+<h3>Book Your Test Drive</h3>
+<p style="color:#777;margin-bottom:20px">
+Fill out the form and our team will contact you.
+</p>
+
+<form id="enquiry">
+<div class="field">
+<label>Full Name</label>
+<input type="text" placeholder="Enter your name" required>
+</div>
+
+<div class="field">
+<label>Mobile Number</label>
+<input type="tel" placeholder="Enter mobile number"
+pattern="[0-9]{10}" required>
+</div>
+
+<div class="field">
+<label>Email Address</label>
+<input type="email" placeholder="Enter email">
+</div>
+
+<div class="field">
+<label>Select Car</label>
+<select required>
+<option value="">Choose a car</option>
+<option>BMW X5</option>
+<option>Mercedes C-Class</option>
+<option>Porsche 911</option>
+<option>Range Rover</option>
+<option>Tesla Model 3</option>
+<option>Audi A6</option>
+</select>
+</div>
+
+<div class="field">
+<label>Your Message</label>
+<textarea rows="4" placeholder="Write your enquiry"></textarea>
+</div>
+
+<button class="submit-btn" type="submit">
+Submit Enquiry
+</button>
+</form>
+<p id="success" style="color:green;margin-top:12px"></p>
+</div>
+
+<div class="panel" id="about">
+<h3>Why Choose DRIVEON?</h3>
+<p style="color:#666;line-height:1.8">
+DRIVEON is a premium car marketplace concept
+designed to make car discovery simple and convenient.
+Explore different brands and compare vehicles
+in one place.
+</p>
+<br>
+<h3>Our Services</h3>
+<ul style="margin-left:20px;line-height:2;color:#555">
+<li>Premium car collection</li>
+<li>Car buying assistance</li>
+<li>Test drive enquiries</li>
+<li>Vehicle information</li>
+<li>Customer support</li>
+<li>Special car offers</li>
+</ul>
+<br>
+<h3>Our Vision</h3>
+<p style="color:#666;line-height:1.7">
+Making your car buying experience easy,
+comfortable and memorable.
+</p>
+</div>
+</div>
+</section>
+
+<section class="section">
+<h2 class="section-title">Frequently Asked Questions</h2>
+<div class="panel faq">
+<dl>
+<dt>1. What is DRIVEON?</dt>
+<dd>DRIVEON is a demo car selling marketplace website.</dd>
+
+<dt>2. Can I compare cars?</dt>
+<dd>Yes, you can compare selected car specifications in the comparison table.</dd>
+
+<dt>3. Can I book a test drive?</dt>
+<dd>You can submit a test drive enquiry through the contact form.</dd>
+
+<dt>4. Does the website sell real cars?</dt>
+<dd>No. This is a student demonstration project. No real transactions take place.</dd>
+
+<dt>5. How can I contact DRIVEON?</dt>
+<dd>Use the enquiry form to submit your details.</dd>
+</dl>
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="footer-columns">
+<div class="footer-col">
+<h3>DRIVEON.</h3>
+<p style="color:#aaa;max-width:230px;line-height:1.7">
+Your destination for discovering premium automobiles.
+</p>
+</div>
+<div class="footer-col">
+<h3>Quick Links</h3>
+<ul>
+<li><a href="#top">Home</a></li>
+<li><a href="#cars">Buy Cars</a></li>
+<li><a href="#offers">Offers</a></li>
+<li><a href="#about">About Us</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h3>Categories</h3>
+<ul>
+<li>SUV</li>
+<li>Sedan</li>
+<li>Sports Cars</li>
+<li>Electric Cars</li>
+</ul>
+</div>
+<div class="footer-col">
+<h3>Support</h3>
+<ul>
+<li><a href="#contact">Contact Us</a></li>
+<li><a href="#contact">Enquiry</a></li>
+<li><a href="#top">Privacy Policy</a></li>
+</ul>
+</div>
+</div>
+</footer>
+
+<div class="copyright">
+© 2026 DRIVEON Premium Car Marketplace | Student Project
+</div>
+
+
+
+</body>
+</html>
